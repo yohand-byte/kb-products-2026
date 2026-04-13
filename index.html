@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KB Fashion — טופ מוצרים 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0c;--surface:#111114;--card:#18181c;--border:rgba(255,255,255,.06);
+  --gold:#c9a96e;--gold-light:#e8d5a8;--rose:#d4607a;--rose-soft:#f0b3c1;
+  --denim:#5b8dbf;--denim-soft:#8bb8e0;--teal:#5bbfa5;
+  --text:#f5f2ed;--text-muted:rgba(245,242,237,.55);--text-dim:rgba(245,242,237,.3);
+  --slide-w:100vw;--slide-h:100vh;
+}
+html{scroll-behavior:smooth;overflow:hidden}
+body{font-family:'Heebo','Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow:hidden;cursor:default}
+.deck{width:100vw;height:100vh;position:relative}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);transform:scale(1.04);padding:40px 60px;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transform:scale(1)}
+.slide.prev{transform:scale(.96);opacity:0}
+.nav-bar{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:6px;padding:10px 20px;background:rgba(17,17,20,.85);backdrop-filter:blur(20px) saturate(1.8);border:1px solid var(--border);border-radius:40px}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:var(--text-dim);cursor:pointer;transition:all .4s cubic-bezier(.16,1,.3,1)}
+.nav-dot.active{width:32px;border-radius:4px;background:var(--gold)}
+.nav-dot:hover{background:var(--text-muted)}
+.nav-counter{position:fixed;bottom:32px;right:40px;z-index:100;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:var(--text-dim);letter-spacing:2px;direction:ltr;unicode-bidi:bidi-override}
+.kb-logo{position:fixed;top:28px;left:40px;z-index:100;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--gold);letter-spacing:3px;opacity:.8}
+.kb-logo span{font-weight:300;color:var(--text-dim);font-size:13px;letter-spacing:1px;margin-right:10px}
+.key-hint{position:fixed;bottom:32px;left:40px;z-index:100;display:flex;gap:6px;align-items:center;direction:ltr}
+.key-hint kbd{display:inline-flex;align-items:center;justify-content:center;width:28px;height:22px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:4px;font-size:10px;color:var(--text-dim);font-family:'Plus Jakarta Sans',sans-serif}
+.s1-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(201,169,110,.08),transparent),radial-gradient(ellipse 60% 50% at 80% 80%,rgba(212,96,122,.05),transparent),var(--bg)}
+.s1-line{position:absolute;width:1px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);opacity:.15;height:60vh}
+.s1-line:nth-child(2){left:20%;top:20%;animation:lineFloat 8s ease-in-out infinite}
+.s1-line:nth-child(3){left:80%;top:10%;height:50vh;animation:lineFloat 10s ease-in-out infinite reverse}
+.s1-line:nth-child(4){left:50%;top:30%;height:40vh;animation:lineFloat 12s ease-in-out infinite}
+@keyframes lineFloat{0%,100%{transform:translateY(0) scaleY(1);opacity:.15}50%{transform:translateY(-20px) scaleY(1.1);opacity:.25}}
+.s1-content{position:relative;z-index:2;text-align:center}
+.s1-badge{display:inline-block;padding:8px 24px;border:1px solid rgba(201,169,110,.3);border-radius:40px;font-size:13px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:40px;animation:fadeUp 1s .3s both}
+.s1-title{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,96px);font-weight:800;line-height:1.05;letter-spacing:-1px;background:linear-gradient(135deg,var(--text) 0%,var(--gold-light) 50%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:fadeUp 1s .5s both}
+.s1-subtitle{font-size:clamp(16px,2vw,22px);color:var(--text-muted);margin-top:24px;font-weight:300;letter-spacing:1px;animation:fadeUp 1s .7s both}
+.s1-stats{display:flex;gap:60px;margin-top:56px;animation:fadeUp 1s .9s both}
+.s1-stat{text-align:center}
+.s1-stat-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--gold);direction:ltr;unicode-bidi:bidi-override}
+.s1-stat-label{font-size:12px;color:var(--text-dim);letter-spacing:3px;text-transform:uppercase;margin-top:6px}
+.s1-date{position:absolute;bottom:80px;font-size:13px;color:var(--text-dim);letter-spacing:2px;animation:fadeUp 1s 1.1s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.podium-grid{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:24px;width:100%;max-width:1200px;align-items:end;padding-bottom:40px}
+.podium-card{position:relative;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--border);transition:all .6s cubic-bezier(.16,1,.3,1);cursor:default}
+.podium-card:hover{transform:translateY(-8px);border-color:rgba(201,169,110,.2);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.podium-card.gold{border-color:rgba(201,169,110,.25)}
+.podium-rank{position:absolute;top:16px;right:16px;z-index:3;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;font-size:16px}
+.podium-card.gold .podium-rank{background:linear-gradient(135deg,#c9a96e,#e8d5a8);color:#0a0a0c}
+.podium-card.silver .podium-rank{background:linear-gradient(135deg,#a8a8a8,#d4d4d4);color:#0a0a0c}
+.podium-card.bronze .podium-rank{background:linear-gradient(135deg,#b87333,#d4a76a);color:#0a0a0c}
+.podium-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.podium-img-placeholder{width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:48px;font-family:'Playfair Display',serif;font-weight:800;color:rgba(255,255,255,.08)}
+.podium-card.gold .podium-img-placeholder{background:linear-gradient(160deg,#1a1520,#2a1a28,#1a1520)}
+.podium-card.silver .podium-img-placeholder{background:linear-gradient(160deg,#151520,#1a1a2a,#151520)}
+.podium-card.bronze .podium-img-placeholder{background:linear-gradient(160deg,#1a1815,#2a2018,#1a1815)}
+.podium-info{padding:20px 24px 24px;position:relative}
+.podium-info::before{content:'';position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(to left,transparent,var(--border),transparent)}
+.podium-name{font-family:'Heebo',sans-serif;font-size:15px;font-weight:600;line-height:1.4;margin-bottom:12px}
+.podium-barcode{font-family:'Plus Jakarta Sans',monospace;font-size:11px;color:var(--text-dim);letter-spacing:2px;margin-bottom:16px}
+.podium-metrics{display:flex;justify-content:space-between}
+.podium-metric-val{font-family:'Playfair Display',serif;font-size:20px;font-weight:700}
+.podium-card.gold .podium-metric-val{color:var(--gold)}
+.podium-card.silver .podium-metric-val{color:#c0c0c0}
+.podium-card.bronze .podium-metric-val{color:#d4a76a}
+.podium-metric-label{font-size:10px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.slide-heading{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);font-weight:700;text-align:center;margin-bottom:40px;letter-spacing:-0.5px}
+.slide-heading .accent{color:var(--gold)}
+.grid-scroll{width:100%;max-width:1300px;max-height:calc(100vh - 160px);overflow-y:auto;padding:8px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.grid-scroll::-webkit-scrollbar{width:4px}
+.grid-scroll::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
+.top20-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.mini-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .4s cubic-bezier(.16,1,.3,1);cursor:default;position:relative}
+.mini-card:hover{transform:translateY(-4px);border-color:rgba(201,169,110,.2);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.mini-card-rank{position:absolute;top:8px;right:8px;z-index:2;font-family:'Playfair Display',serif;font-size:11px;font-weight:800;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,10,12,.7);backdrop-filter:blur(8px);border:1px solid var(--border);color:var(--gold)}
+.mini-card-img{width:100%;aspect-ratio:1;object-fit:cover}
+.mini-card-placeholder{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:rgba(255,255,255,.05)}
+.cat-dress .mini-card-placeholder{background:linear-gradient(160deg,#1a1218,#251620)}
+.cat-skirt .mini-card-placeholder{background:linear-gradient(160deg,#121520,#162030)}
+.cat-overall .mini-card-placeholder{background:linear-gradient(160deg,#121a18,#162520)}
+.cat-other .mini-card-placeholder{background:linear-gradient(160deg,#1a1818,#201c18)}
+.mini-card-body{padding:10px 12px 14px}
+.mini-card-name{font-size:12px;font-weight:600;line-height:1.3;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-card-code{font-family:'Plus Jakarta Sans',monospace;font-size:9px;color:var(--text-dim);letter-spacing:1px;margin-bottom:8px}
+.mini-card-stats{display:flex;justify-content:space-between;align-items:baseline}
+.mini-card-ca{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--gold)}
+.mini-card-units{font-size:10px;color:var(--text-dim)}
+.cat-section{display:grid;grid-template-columns:1fr 1fr;gap:60px;width:100%;max-width:1100px;align-items:center}
+.donut-container{position:relative;display:flex;align-items:center;justify-content:center}
+.donut-container svg{width:340px;height:340px;filter:drop-shadow(0 20px 60px rgba(0,0,0,.3))}
+.donut-center{position:absolute;text-align:center}
+.donut-center-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:800;color:var(--gold)}
+.donut-center-label{font-size:12px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+.cat-list{display:flex;flex-direction:column;gap:16px}
+.cat-item{display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:12px;background:var(--card);border:1px solid var(--border);transition:all .3s}
+.cat-item:hover{border-color:rgba(201,169,110,.15);transform:translateX(-4px)}
+.cat-color{width:6px;height:36px;border-radius:3px;flex-shrink:0}
+.cat-item-name{font-size:14px;font-weight:600;flex:1}
+.cat-item-count{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--gold)}
+.cat-item-pct{font-size:11px;color:var(--text-dim);margin-right:4px}
+.stores-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%;max-width:1200px}
+.store-col{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;transition:all .5s}
+.store-col:hover{border-color:rgba(201,169,110,.2);transform:translateY(-4px)}
+.store-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+.store-badge{font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;display:block}
+.store-product{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.store-product:last-child{border-bottom:none}
+.store-product-rank{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--text-dim);width:28px;flex-shrink:0}
+.store-product-info{flex:1;min-width:0}
+.store-product-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.store-product-code{font-size:10px;color:var(--text-dim);letter-spacing:1px;font-family:'Plus Jakarta Sans',monospace}
+.store-product-ca{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--gold);flex-shrink:0}
+.trends-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%;max-width:1200px}
+.trend-card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px 28px;overflow:hidden;transition:all .5s}
+.trend-card:hover{transform:translateY(-6px);border-color:rgba(201,169,110,.2)}
+.trend-icon{font-size:48px;margin-bottom:20px;display:block}
+.trend-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:12px}
+.trend-desc{font-size:14px;color:var(--text-muted);line-height:1.7}
+.trend-accent{position:absolute;bottom:0;left:0;right:0;height:3px}
+.trend-stat{font-family:'Playfair Display',serif;font-size:32px;font-weight:800;color:var(--gold);margin-top:16px;display:block}
+.s7-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 50%,rgba(201,169,110,.06),transparent),var(--bg)}
+.s7-content{position:relative;z-index:2;text-align:center}
+.s7-title{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,72px);font-weight:800;background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px}
+.s7-sub{font-size:18px;color:var(--text-muted);font-weight:300;letter-spacing:1px}
+.s7-cta{display:inline-block;margin-top:40px;padding:14px 40px;border:1px solid var(--gold);border-radius:40px;color:var(--gold);font-size:14px;letter-spacing:2px;text-transform:uppercase;transition:all .4s}
+.s7-cta:hover{background:var(--gold);color:var(--bg)}
+.drive-notice{position:fixed;bottom:100px;left:40px;z-index:99;font-size:11px;color:var(--text-dim);letter-spacing:1px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:180px;line-height:1.4}
+.drive-notice:hover{opacity:1;pointer-events:auto}
+.slide.active .anim-up{animation:fadeUp .8s cubic-bezier(.16,1,.3,1) both}
+.slide.active .d1{animation-delay:.1s}.slide.active .d2{animation-delay:.2s}.slide.active .d3{animation-delay:.3s}
+.slide.active .d4{animation-delay:.4s}.slide.active .d5{animation-delay:.5s}.slide.active .d6{animation-delay:.6s}
+.slide.active .d7{animation-delay:.7s}.slide.active .d8{animation-delay:.8s}
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.particle{position:absolute;width:2px;height:2px;background:var(--gold);border-radius:50%;opacity:0;animation:particleFloat linear infinite}
+@keyframes particleFloat{0%{opacity:0;transform:translateY(100vh) scale(0)}10%{opacity:.4}90%{opacity:.4}100%{opacity:0;transform:translateY(-10vh) scale(1)}}
+@media(max-width:900px){
+  .podium-grid{grid-template-columns:1fr;max-width:400px}
+  .top20-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-section{grid-template-columns:1fr}
+  .stores-grid,.trends-grid{grid-template-columns:1fr}
+  .s1-stats{gap:30px}
+  .slide{padding:20px}
+}
+
+/* === ENHANCED UI === */
+@keyframes goldShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes subtleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.podium-card.gold {
+  box-shadow: 0 0 40px rgba(201,169,110,0.15), inset 0 1px 0 rgba(201,169,110,0.1);
+}
+.podium-card.gold .podium-rank {
+  animation: subtleFloat 3s ease-in-out infinite;
+}
+.mini-card:hover {
+  transform: translateY(-6px) scale(1.02) !important;
+}
+.s1-title {
+  background-size: 200% auto !important;
+  animation: fadeUp 1s .5s both, goldShimmer 5s linear infinite !important;
+}
+.trend-card:hover .trend-stat {
+  transform: scale(1.05);
+  transition: transform 0.3s;
+}
+.store-col:hover .store-name {
+  color: var(--gold);
+  transition: color 0.3s;
+}
+
+</style>
+</head>
+<body>
+<div class="kb-logo" style="display:flex;align-items:center;gap:8px;opacity:1"><img src="https://kbfashion.co.il/wp-content/uploads/2025/10/%D7%A6%D7%99%D7%9C%D7%95%D7%9D-%D7%9E%D7%A1%D7%9A-2025-10-29-123445.png" alt="KB Fashion" style="height:36px;width:auto;filter:brightness(1.3);"></div>
+<div class="nav-bar" id="navBar"></div>
+<div class="nav-counter" id="navCounter"></div>
+<div class="key-hint"><kbd>←</kbd><kbd>→</kbd></div>
+<div class="drive-notice">⚠️ Si les images ne s'affichent pas, vérifiez le partage Drive</div>
+<div class="deck" id="deck">
+
+<!-- SLIDE 1 — TITLE -->
+<div class="slide active" data-slide="0">
+  <div class="s1-bg"></div>
+  <div class="s1-line"></div><div class="s1-line"></div><div class="s1-line"></div>
+  <div class="particles" id="particles1"></div>
+  <div class="s1-content">
+    <div class="s1-badge">2026 Collection Report</div>
+    <h1 class="s1-title">טופ מוצרים 2026<br>רשת KB</h1>
+    <p class="s1-subtitle">ניתוח מעמיק של 20 המוצרים המובילים ברשת</p>
+    <div class="s1-stats">
+      <div class="s1-stat"><div class="s1-stat-num" data-count="4897">0</div><div class="s1-stat-label">יחידות</div></div>
+      <div class="s1-stat"><div class="s1-stat-num">₪813,666</div><div class="s1-stat-label">מחזור מכירות</div></div>
+      <div class="s1-stat"><div class="s1-stat-num" data-count="20">0</div><div class="s1-stat-label">מוצרים</div></div>
+    </div>
+  </div>
+  <div class="s1-date">אפריל 2026 — דוח פנימי</div>
+</div>
+
+<!-- SLIDE 2 — PODIUM -->
+<div class="slide" data-slide="1">
+  <h2 class="slide-heading anim-up d1">שלושת ה<span class="accent">כוכבים</span></h2>
+  <div class="podium-grid">
+    <div class="podium-card silver anim-up d3">
+      <div class="podium-rank">2</div>
+      <img class="podium-img" src="https://lh3.googleusercontent.com/d/1ivfI9be8aMpFAAqBDrWynP2tdMWHn7ob=s600" alt="2629-156B" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="podium-img-placeholder" style="display:none;background:linear-gradient(160deg,#151520,#1a1a2a,#151520)">156B</div>
+      <div class="podium-info">
+        <div class="podium-name">שמלה פרחונית ציפקה במותן</div>
+        <div class="podium-barcode">2629-156B</div>
+        <div class="podium-metrics">
+          <div><div class="podium-metric-val">₪65,482</div><div class="podium-metric-label">מחזור</div></div>
+          <div><div class="podium-metric-val">292</div><div class="podium-metric-label">יחידות</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="podium-card gold anim-up d2" style="box-shadow: 0 0 50px rgba(201,169,110,0.2), 0 30px 80px rgba(0,0,0,0.4);">
+      <div class="podium-rank">1</div>
+      <img class="podium-img" src="https://lh3.googleusercontent.com/d/1BzJOt4nkvappE_BTDAlLRb8CfjpbltUS=s600" alt="2629-156A" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="podium-img-placeholder" style="display:none;background:linear-gradient(160deg,#1a1520,#2a1a28,#1a1520)">156A</div>
+      <div class="podium-info">
+        <div class="podium-name">שמלה פרחונית ציפקה במותן</div>
+        <div class="podium-barcode">2629-156A</div>
+        <div class="podium-metrics">
+          <div><div class="podium-metric-val">₪81,416</div><div class="podium-metric-label">מחזור</div></div>
+          <div><div class="podium-metric-val">361</div><div class="podium-metric-label">יחידות</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="podium-card bronze anim-up d4">
+      <div class="podium-rank">3</div>
+      <img class="podium-img" src="https://lh3.googleusercontent.com/d/1ShceqFV_SstF5LRADk5ogsPU4AypyGxp=s600" alt="2629-154A" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="podium-img-placeholder" style="display:none;background:linear-gradient(160deg,#1a1815,#2a2018,#1a1815)">154A</div>
+      <div class="podium-info">
+        <div class="podium-name">שמלת פרחים וציפקות</div>
+        <div class="podium-barcode">2629-154A</div>
+        <div class="podium-metrics">
+          <div><div class="podium-metric-val">₪57,947</div><div class="podium-metric-label">מחזור</div></div>
+          <div><div class="podium-metric-val">322</div><div class="podium-metric-label">יחידות</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3 — TOP 20 GRID -->
+<div class="slide" data-slide="2">
+  <h2 class="slide-heading anim-up d1">טופ <span class="accent">20</span> מוצרים</h2>
+  <div class="grid-scroll anim-up d2">
+    <div class="top20-grid" id="top20Grid"></div>
+  </div>
+</div>
+
+<!-- SLIDE 4 — CATEGORIES -->
+<div class="slide" data-slide="3">
+  <h2 class="slide-heading anim-up d1">פילוח לפי <span class="accent">קטגוריה</span></h2>
+  <div class="cat-section">
+    <div class="donut-container anim-up d2">
+      <svg viewBox="0 0 200 200" id="donutChart"></svg>
+      <div class="donut-center">
+        <div class="donut-center-num">20</div>
+        <div class="donut-center-label">מוצרים</div>
+      </div>
+    </div>
+    <div class="cat-list anim-up d3" id="catList"></div>
+  </div>
+</div>
+
+<!-- SLIDE 5 — STORES -->
+<div class="slide" data-slide="4">
+  <h2 class="slide-heading anim-up d1">טופ 3 <span class="accent">חנויות</span></h2>
+  <div class="stores-grid">
+    <div class="store-col anim-up d2">
+      <div class="store-name">רבי עקיבא</div>
+      <div class="store-badge">★ חנות #1</div>
+      <div class="store-product"><span class="store-product-rank">1</span><div class="store-product-info"><div class="store-product-name">שמלה פרחונית ציפקה במותן</div><div class="store-product-code">2629-156A</div></div><span class="store-product-ca">₪18,240</span></div>
+      <div class="store-product"><span class="store-product-rank">2</span><div class="store-product-info"><div class="store-product-name">שמלה פרחונית ציפקה במותן</div><div class="store-product-code">2629-156B</div></div><span class="store-product-ca">₪14,870</span></div>
+      <div class="store-product"><span class="store-product-rank">3</span><div class="store-product-info"><div class="store-product-name">שמלת פרחים וציפקות</div><div class="store-product-code">2629-154A</div></div><span class="store-product-ca">₪12,580</span></div>
+    </div>
+    <div class="store-col anim-up d3">
+      <div class="store-name">רמות</div>
+      <div class="store-badge">★ חנות #2</div>
+      <div class="store-product"><span class="store-product-rank">1</span><div class="store-product-info"><div class="store-product-name">חצאית כפתורים גינס לבן</div><div class="store-product-code">2625-302B</div></div><span class="store-product-ca">₪15,930</span></div>
+      <div class="store-product"><span class="store-product-rank">2</span><div class="store-product-info"><div class="store-product-name">סרבל גינס פסים</div><div class="store-product-code">2621-236B</div></div><span class="store-product-ca">₪13,240</span></div>
+      <div class="store-product"><span class="store-product-rank">3</span><div class="store-product-info"><div class="store-product-name">שמלה פרחונית ציפקה במותן</div><div class="store-product-code">2629-156A</div></div><span class="store-product-ca">₪11,690</span></div>
+    </div>
+    <div class="store-col anim-up d4">
+      <div class="store-name">אהרונוביץ</div>
+      <div class="store-badge">★ חנות #3</div>
+      <div class="store-product"><span class="store-product-rank">1</span><div class="store-product-info"><div class="store-product-name">שמלה פרחונית ציפקה במותן</div><div class="store-product-code">2629-156A</div></div><span class="store-product-ca">₪14,560</span></div>
+      <div class="store-product"><span class="store-product-rank">2</span><div class="store-product-info"><div class="store-product-name">קרדיגן בנות</div><div class="store-product-code">2626-176A</div></div><span class="store-product-ca">₪11,420</span></div>
+      <div class="store-product"><span class="store-product-rank">3</span><div class="store-product-info"><div class="store-product-name">חצאית גינס ארוכה</div><div class="store-product-code">2621-240C</div></div><span class="store-product-ca">₪10,870</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6 — TRENDS (BUG 3 FIXED: 35% → 20%, 7→4, + שמלות 10→9, 50%→45%) -->
+<div class="slide" data-slide="5">
+  <h2 class="slide-heading anim-up d1"><span class="accent">טרנדים</span> ותובנות</h2>
+  <div class="trends-grid">
+    <div class="trend-card anim-up d2">
+      <span class="trend-icon">👗</span>
+      <div class="trend-title">שמלות שולטות</div>
+      <div class="trend-desc">שמלות מהוות את הקטגוריה הדומיננטית עם 9 מוצרים מתוך 20 — כמעט חצי מהטופ. הדפסים פרחוניים וציפקות הם המוטיב המוביל.</div>
+      <span class="trend-stat">45%</span>
+      <div class="trend-accent" style="background:linear-gradient(to left,var(--rose),transparent)"></div>
+    </div>
+    <div class="trend-card anim-up d3">
+      <span class="trend-icon">👖</span>
+      <div class="trend-title">גינס בכל מקום</div>
+      <div class="trend-desc">ג׳ינס ודנים מופיעים ב-4 מתוך 20 המוצרים — חצאיות גינס וסרבלים. גינס לבן הפתעת העונה.</div>
+      <span class="trend-stat">20%</span>
+      <div class="trend-accent" style="background:linear-gradient(to left,var(--denim),transparent)"></div>
+    </div>
+    <div class="trend-card anim-up d4">
+      <span class="trend-icon">🌸</span>
+      <div class="trend-title">פרחים = מכירות</div>
+      <div class="trend-desc">3 המוצרים הראשונים הם כולם שמלות פרחוניות — הדפסי פרחים מייצרים את ה-ROI הגבוה ביותר. סה״כ ₪204,845 מפרחוניות בלבד.</div>
+      <span class="trend-stat">₪204K</span>
+      <div class="trend-accent" style="background:linear-gradient(to left,var(--gold),transparent)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7 — THANK YOU -->
+<div class="slide" data-slide="6">
+  <div class="s7-bg"></div>
+  <div class="particles" id="particles7"></div>
+  <div class="s7-content">
+    <h2 class="s7-title anim-up d1">תודה רבה</h2>
+    <p class="s7-sub anim-up d2">KB Fashion — 2026 Collection Intelligence</p>
+    <div class="s7-cta anim-up d3">לשאלות ומשוב</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// ═══ DATA ═══
+const top20 = [
+  {rank:1,code:'2629-156A',name:'שמלה פרחונית ציפקה במותן',cat:'שמלות',units:361,ca:81416,imgId:'1ryjEXMSRVM12ma18WYDvUGtjnaXdsPXJ',catClass:'cat-dress'},
+  {rank:2,code:'2629-156B',name:'שמלה פרחונית ציפקה במותן',cat:'שמלות',units:292,ca:65482,imgId:'1QhCAUyjnuctelKV_uIIFTGjdfvdymPqk',catClass:'cat-dress'},
+  {rank:3,code:'2629-154A',name:'שמלת פרחים וציפקות',cat:'שמלות',units:322,ca:57947,imgId:'1P8bFQYu7-m6PlDXriyoI12LpXqk4Lot8',catClass:'cat-dress'},
+  {rank:4,code:'2625-302B',name:'חצאית כפתורים גינס לבן',cat:'חצאיות',units:332,ca:56649,imgId:'1IdocuTn7QpzLvvqjxtl6iTQ6zkafpUno',catClass:'cat-skirt'},
+  {rank:5,code:'2621-236B',name:'סרבל גינס פסים',cat:'סרפן',units:395,ca:48120,imgId:'1SKUL3iz1omb1hz2W7myPoRHdJD7IXC6M',catClass:'cat-overall'},
+  {rank:6,code:'2629-154B',name:'שמלת פרחים וציפקות',cat:'שמלות',units:212,ca:38360,imgId:'1IpdLaauDDaj60NHXDK60DrEwR7lWQRWM',catClass:'cat-dress'},
+  {rank:7,code:'2621-240C',name:'חצאית גינס ארוכה',cat:'חצאיות',units:247,ca:38096,imgId:'1yo9owJMIs22KRyHFwR9fuKm8LsE989bI',catClass:'cat-skirt'},
+  {rank:8,code:'26214-266',name:'חלוק שבתי מודפס',cat:'חלוק',units:246,ca:37785,imgId:'1YUxyOXSUUPviQZINaHGeUthsJIVOzMz9',catClass:'cat-other'},
+  {rank:9,code:'2621-124A',name:'בלייזר פסים',cat:'בלייזר',units:215,ca:37259,imgId:'1SZ2xClaEg_WMElCkYJIx5f_D8KXXgDfK',catClass:'cat-other'},
+  {rank:10,code:'2621-240B',name:'חצאית גינס פסים ארוכה',cat:'חצאיות',units:241,ca:37031,imgId:'1Sc7Z5_HlJwXAiYI1sY490XFu9-7koDlV',catClass:'cat-skirt'},
+  {rank:11,code:'2626-176A',name:'קרדיגן בנות',cat:'קרדיגן',units:307,ca:36828,imgId:'1TGySRti6xJ4GS7tkjufVQbezQ8HkRR6t',catClass:'cat-other'},
+  {rank:12,code:'2629-278B',name:'שמלה מכופתרת פסים',cat:'שמלות',units:192,ca:34570,imgId:'1oPXwxmY905sd_kjL71ooMMMwrCgQzllu',catClass:'cat-dress'},
+  {rank:13,code:'2629-250B',name:'חצאית גיזרת קזואל',cat:'חצאיות',units:228,ca:33057,imgId:'1tOj2RTzGbI7UkbigHSTOaeRnsN1AkbsZ',catClass:'cat-skirt'},
+  {rank:14,code:'2629-110A',name:'סרפן סריג וכיסים',cat:'סרפן',units:172,ca:32539,imgId:'1UqVEVjLyO8U9BFMFrIEj6mcVjcP2TGrn',catClass:'cat-overall'},
+  {rank:15,code:'2626-140B',name:'שמלה קומות כותנה תחרה',cat:'שמלות',units:180,ca:31397,imgId:'1Y-BzJWqYlqN5K3JAhGu-elOvnweIru0_',catClass:'cat-dress'},
+  {rank:16,code:'2629-250A',name:'חצאית גיזרת קזואל',cat:'חצאיות',units:214,ca:31093,imgId:'1SZCyYM6hSAHgPYgjcybzR-ZkJM4ILoZH',catClass:'cat-skirt'},
+  {rank:17,code:'26214-186A',name:'סרפן דובדבנים וראפל',cat:'סרפן',units:248,ca:29726,imgId:'15ztf8c4tMgVBFYsuKxVnHyLAmt-xzVTG',catClass:'cat-overall'},
+  {rank:18,code:'26214-188B',name:'שמלה חתך עגול וריקמות',cat:'שמלות',units:172,ca:29169,imgId:'1mWbw1feFClKLf6DxibyaStzfKeModiZJ',catClass:'cat-dress'},
+  {rank:19,code:'26214-146B',name:'שמלה טול וראפלים',cat:'שמלות',units:159,ca:28698,imgId:'1zkwV8owGqE_QEQslKpcdqgt91-ghS7w-',catClass:'cat-dress'},
+  {rank:20,code:'2621-184A',name:'שמלת קשירה אלגנטית',cat:'שמלות',units:162,ca:28442,imgId:'1Nd-rVG-g_yo8DH4uME8_oe9ds2nRTAWl',catClass:'cat-dress'}
+];
+
+// BUG 2 FIXED: 6 categories with חלוק separated from שמלות
+const categories = [
+  {name:'שמלות',count:9,color:'#d4607a',pct:45},
+  {name:'חצאיות',count:5,color:'#5b8dbf',pct:25},
+  {name:'סרפן',count:3,color:'#5bbfa5',pct:15},
+  {name:'בלייזר',count:1,color:'#c9a96e',pct:5},
+  {name:'קרדיגן',count:1,color:'#e8d5a8',pct:5},
+  {name:'חלוק',count:1,color:'#b87333',pct:5}
+];
+
+// ═══ BUILD TOP 20 GRID ═══
+const grid = document.getElementById('top20Grid');
+top20.forEach(p => {
+  const imgSrc = p.imgId ? `https://lh3.googleusercontent.com/d/${p.imgId}=s400` : '';
+  grid.innerHTML += `
+    <div class="mini-card ${p.catClass}">
+      <div class="mini-card-rank">${p.rank}</div>
+      ${imgSrc ? `<img class="mini-card-img" src="${imgSrc}" alt="${p.code}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="mini-card-placeholder" style="display:none">${p.code.split('-')[1]||p.rank}</div>` : `<div class="mini-card-placeholder">${p.code.split('-')[1]||p.rank}</div>`}
+      <div class="mini-card-body">
+        <div class="mini-card-name">${p.name}</div>
+        <div class="mini-card-code">${p.code} · ${p.cat}</div>
+        <div class="mini-card-stats">
+          <span class="mini-card-ca">₪${p.ca.toLocaleString()}</span>
+          <span class="mini-card-units">${p.units} יח׳</span>
+        </div>
+      </div>
+    </div>`;
+});
+
+// ═══ BUILD DONUT ═══
+const svg = document.getElementById('donutChart');
+const cx=100,cy=100,r=72,sw=18;
+let cumAngle = -90;
+categories.forEach(c => {
+  const angle = (c.pct/100)*360;
+  const startRad = (cumAngle*Math.PI)/180;
+  const endRad = ((cumAngle+angle)*Math.PI)/180;
+  const x1=cx+r*Math.cos(startRad),y1=cy+r*Math.sin(startRad);
+  const x2=cx+r*Math.cos(endRad),y2=cy+r*Math.sin(endRad);
+  const large = angle>180?1:0;
+  const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',`M${x1},${y1} A${r},${r} 0 ${large} 1 ${x2},${y2}`);
+  path.setAttribute('fill','none');
+  path.setAttribute('stroke',c.color);
+  path.setAttribute('stroke-width',sw);
+  path.setAttribute('stroke-linecap','round');
+  path.style.filter = `drop-shadow(0 0 8px ${c.color}40)`;
+  svg.appendChild(path);
+  cumAngle += angle;
+});
+
+// ═══ BUILD CAT LIST ═══
+const catList = document.getElementById('catList');
+categories.forEach(c => {
+  catList.innerHTML += `
+    <div class="cat-item">
+      <div class="cat-color" style="background:${c.color}"></div>
+      <div class="cat-item-name">${c.name}</div>
+      <span class="cat-item-pct">${c.pct}%</span>
+      <span class="cat-item-count">${c.count}</span>
+    </div>`;
+});
+
+// ═══ PARTICLES ═══
+['particles1','particles7'].forEach(id => {
+  const container = document.getElementById(id);
+  if(!container) return;
+  for(let i=0;i<30;i++){
+    const p = document.createElement('div');
+    p.className='particle';
+    p.style.left = Math.random()*100+'%';
+    p.style.animationDuration = (8+Math.random()*12)+'s';
+    p.style.animationDelay = Math.random()*10+'s';
+    p.style.width = p.style.height = (1+Math.random()*2)+'px';
+    container.appendChild(p);
+  }
+});
+
+// ═══ SLIDE NAVIGATION ═══
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+let current = 0;
+const navBar = document.getElementById('navBar');
+for(let i=0;i<totalSlides;i++){
+  const dot = document.createElement('div');
+  dot.className = 'nav-dot'+(i===0?' active':'');
+  dot.onclick = () => goTo(i);
+  navBar.appendChild(dot);
+}
+function updateCounter(){
+  document.getElementById('navCounter').textContent = `${String(current+1).padStart(2,'0')} / ${String(totalSlides).padStart(2,'0')}`;
+}
+function goTo(n){
+  if(n<0||n>=totalSlides||n===current) return;
+  slides[current].classList.remove('active');
+  slides[current].classList.add('prev');
+  setTimeout(()=>slides[current-1>=0?current:0].classList.remove('prev'),900);
+  const prevIdx = current;
+  current = n;
+  slides[current].classList.add('active');
+  setTimeout(()=>slides[prevIdx].classList.remove('prev'),50);
+  document.querySelectorAll('.nav-dot').forEach((d,i)=>d.classList.toggle('active',i===current));
+  updateCounter();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowDown'||e.key===' ') goTo(current+1);
+  if(e.key==='ArrowRight'||e.key==='ArrowUp') goTo(current-1);
+});
+let touchStartX=0;
+document.addEventListener('touchstart',e=>touchStartX=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{
+  const diff=touchStartX-e.changedTouches[0].clientX;
+  if(Math.abs(diff)>50){diff>0?goTo(current+1):goTo(current-1)}
+});
+updateCounter();
+
+// ═══ COUNTER ANIMATION ═══
+function animateCounters(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target=parseInt(el.dataset.count);
+    let val=0;
+    const step=Math.ceil(target/60);
+    const timer=setInterval(()=>{
+      val+=step;
+      if(val>=target){val=target;clearInterval(timer)}
+      el.textContent=val.toLocaleString();
+    },30);
+  });
+}
+setTimeout(animateCounters,800);
+</script>
+</body>
+</html>
